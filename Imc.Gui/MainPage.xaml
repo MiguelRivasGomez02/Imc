@@ -1,0 +1,86 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Imc.Gui.MainPage"
+             Shell.BackgroundColor="#512BD4"
+             Title="Indice de Masa Corporal"
+             Shell.TitleColor="White">
+
+    <VerticalStackLayout
+        Margin="24"
+        Padding="16"
+        Spacing="24">
+
+        <Border
+            Stroke="LightGray"
+            Padding="16">
+
+            <VerticalStackLayout
+                Spacing="4">
+
+                <Label 
+                    Text="Peso en Kilogramos:"
+                    FontSize="Small"/>
+                <Entry
+                    FontSize="Small"
+                    x:Name="PesoEntry"/>
+                <Label
+                    Text="Estatura en metros"
+                    FontSize="Small"/>
+                <Entry
+                    FontSize="Small"
+                    x:Name="EstaturaEntry"/>
+
+            </VerticalStackLayout>
+        </Border>
+
+        <HorizontalStackLayout
+            HorizontalOptions="Center"
+            Spacing="36">
+
+            <Button
+                Text="Calcular"
+                FontSize="Small"
+                Clicked="Calcular_Button_Clicked"/>
+            <Button
+                Text="Limpiar"
+                FontSize="Small"
+                Clicked="Limpiar_Button_Clicked"/>
+
+        </HorizontalStackLayout>
+
+        <Border
+            Stroke="LightGray"
+            Padding="16">
+
+            <Border.StrokeShape>
+                <RoundRectangle CornerRadius="10"/>
+            </Border.StrokeShape>
+
+            <VerticalStackLayout
+                Spacing="4">
+
+                <Label
+                    Text="El indice de Masa Corporal de la persona es"
+                    FontSize="Small"/>
+                <Label
+                    Text="24.1234"
+                    FontSize="Medium"
+                    FontAttributes="Bold"
+                    HorizontalOptions="Center"
+                    x:Name="ImcLabel"/>
+                <Label
+                    Text="La situacion nutricional de la persona es"
+                    FontSize="Small"/>
+                <Label
+                    Text="Peso Normal"
+                    FontSize="Medium"
+                    FontAttributes="Bold"
+                    HorizontalOptions="Center"
+                    x:Name="SituacionNutricionalLabel"/>
+
+            </VerticalStackLayout>
+        </Border>
+    </VerticalStackLayout>
+</ContentPage>
+        

@@ -1,0 +1,1 @@
+Imc es una aplicación .NET MAUI que permite calcular el índice de masa corporal y determina el estado nutricional de una persona
