@@ -1,4 +1,4 @@
-﻿using Microsoft.Maui;
+﻿using Imc.Models;
 
 namespace Imc.Gui
 {
@@ -17,42 +17,13 @@ namespace Imc.Gui
             decimal peso = Convert.ToDecimal(PesoEntry.Text);
             decimal estatura = Convert.ToDecimal(EstaturaEntry.Text);
 
-            decimal imc = IndiceDeMasaCorporal(peso, estatura);
+            decimal imc = CalculadoraImc.IndiceDeMasaCorporal(peso, estatura);
             ImcLabel.Text = imc.ToString("G6"); /*El G6 es para tener 4 decimales*/
-            SituacionNutricionalLabel.Text = SituacionNutricional(imc);
+            SituacionNutricionalLabel.Text = CalculadoraImc.SituacionNutricional(imc);
 
         }
 
-        private static string SituacionNutricional(decimal imc)
-        {
-            string estadoNutricional;
-            if (imc < 18.5M)
-            {
-                estadoNutricional = "Peso bajo";
-            }
-            else if (imc < 25.0M)
-            {
-                estadoNutricional = "Peso normal";
-            }
-            else if (imc < 30.0M)
-            {
-                estadoNutricional = "Sobrepeso";
-            }
-            else if (imc < 40.0M)
-            {
-                estadoNutricional = "Obesidad";
-            }
-            else
-            {
-                estadoNutricional = "Obesidad extrema";
-            }
-
-            return estadoNutricional;
-        }
-                private static decimal IndiceDeMasaCorporal(decimal peso, decimal estatura)
-                {
-            return peso / (estatura * estatura);
-                }
+        
 
         private void Limpiar_Button_Clicked(object sender, EventArgs e)
         {
